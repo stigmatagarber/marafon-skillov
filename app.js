@@ -23,6 +23,25 @@
   ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(s=>grid.append(create('div','dow',s)));
   for(let n=28;n<=31;n++) { const cell=create('div','empty',n);cell.setAttribute('aria-hidden','true');grid.append(cell);}
   const buttons = new Map();
+  const eventBody = (event) => {
+    const body=create('div','webinar-detail');
+    body.append(create('p','webinar-hook',event.hook || event.desc));
+    if(event.topics?.length){
+      body.append(create('p','webinar-label','Что разберём'));
+      const topics=create('ul','webinar-topics');
+      event.topics.forEach(t=>topics.append(create('li',null,t)));
+      body.append(topics);
+    }
+    if(event.bonuses?.length){
+      const gift=create('div','webinar-gift');
+      gift.append(create('p','webinar-label','Бонусы к эфиру'));
+      const gifts=create('ul','webinar-gift-list');
+      event.bonuses.forEach(t=>gifts.append(create('li',null,t)));
+      gift.append(gifts);
+      body.append(gift);
+    }
+    return body;
+  };
   const agenda = document.getElementById('agenda-list');
   for(const d of data.days){
     const row=create('li','agenda-day'+(d.n===1?' agenda-start':''));
@@ -36,8 +55,9 @@
         const details=create('details','agenda-talk');
         const header=create('summary','agenda-summary');
         header.append(create('strong',null,event.name));
+        if(event.bonuses?.length)header.append(create('span','agenda-gift-tag',event.bonuses.length+' бонуса'));
         if(event.slots?.length)header.append(create('span','agenda-time',event.slots.join(' и ')+' МСК'));
-        details.append(header,create('p','agenda-description',event.desc));
+        details.append(header,eventBody(event));
         li.append(details);events.append(li);
       }
       content.append(events);
@@ -67,7 +87,7 @@
         times.append(create('span','slot',label));
       }
       if(times.childElementCount)article.append(times);
-      article.append(create('h4',null,event.name),create('p',null,event.desc));
+      article.append(create('h4',null,event.name),eventBody(event));
       const viewer=safe(event.joinUrl);
       if(event.live===true && viewer){const a=create('a','cta','Войти на эфир');a.href=viewer;article.append(a);}
       list.append(article);
