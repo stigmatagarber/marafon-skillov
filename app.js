@@ -57,6 +57,9 @@
         header.append(create('strong',null,event.name));
         if(event.bonuses?.length)header.append(create('span','agenda-gift-tag',event.bonuses.length+' бонуса'));
         if(event.slots?.length)header.append(create('span','agenda-time',event.slots.join(' и ')+' МСК'));
+        const affordance=create('span','agenda-affordance','Смотреть программу');
+        header.append(affordance);
+        details.addEventListener('toggle',()=>{affordance.textContent=details.open?'Свернуть программу':'Смотреть программу';});
         details.append(header,eventBody(event));
         li.append(details);events.append(li);
       }
