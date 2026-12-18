@@ -27,15 +27,20 @@
   const buttons = new Map();
   const agenda = document.getElementById('agenda-list');
   for(const d of data.days){
-    const row=create('li','agenda-day');
+    const row=create('li','agenda-day'+(d.n===1?' agenda-start':''));
     const heading=create('h3','agenda-date',d.n+' января');
+    if(d.n===1)heading.append(create('span','start-label','Старт марафона'));
     const content=create('div','agenda-content');
     if(d.events.length){
       const events=create('ul','agenda-events');
       for(const event of d.events){
         const li=create('li','agenda-event');
-        li.append(create('strong',null,event.name),create('span','agenda-time',event.slots?.length?event.slots.join(' и ')+' МСК':'Время уточняется'));
-        events.append(li);
+        const details=create('details','agenda-talk');
+        const header=create('summary','agenda-summary');
+        header.append(create('strong',null,event.name));
+        if(event.slots?.length)header.append(create('span','agenda-time',event.slots.join(' и ')+' МСК'));
+        details.append(header,create('p','agenda-description',event.desc));
+        li.append(details);events.append(li);
       }
       content.append(events);
     }
@@ -60,17 +65,17 @@
     const skill=create('article','skill');
     skill.append(create('p','eyebrow',d.final?'Финальное задание':'Скилл дня'),create('h4',null,d.skill),create('p',null,d.desc));
     const section=create('div','event-section');
-    section.append(create('h4',null,'Вебинары и показы'));
-    if(!data.programConfirmed && d.events.length) section.append(create('p','muted','Предварительная программа'));
+    if(d.events.length)section.append(create('h4',null,'Эфиры дня'));
     const list=create('div','event-list');
     for(const event of d.events){
       const article=create('article','event');
       const times=create('div','slot-list');
-      for(const slot of event.slots || ['Время уточняется']){
+      for(const slot of event.slots || []){
         const label=/^[0-2]\d:[0-5]\d$/.test(slot) ? slot+' МСК' : slot;
         times.append(create('span','slot',label));
       }
-      article.append(times,create('h4',null,event.name),create('p',null,event.desc));
+      if(times.childElementCount)article.append(times);
+      article.append(create('h4',null,event.name),create('p',null,event.desc));
       const viewer=safe(event.joinUrl);
       if(event.live===true && viewer){const a=create('a','cta','Войти на эфир');a.href=viewer;article.append(a);}
       list.append(article);
@@ -80,12 +85,13 @@
     panel.replaceChildren(head,skill,section);
   }
   for(const d of data.days) {
-    const b=create('button','date'+(d.events.length || d.n===9?' has-event':''));
+    const b=create('button','date'+(d.events.length || d.n===9?' has-event':'')+(d.n===1?' date-start':''));
     b.type='button'; b.setAttribute('aria-controls','day');b.setAttribute('aria-label',d.n+' января: '+d.short);
     if(now==='2027-01-'+String(d.n).padStart(2,'0'))b.setAttribute('aria-current','date');
-    b.append(create('strong',null,d.n),create('span',null,d.short));
+    b.append(create('strong',null,d.n));
+    for(const title of d.events.length?d.events.map(e=>e.name):[d.short]) b.append(create('span','date-title',title));
     b.addEventListener('click',()=>{show(d.n);history.replaceState(null,'','#day-'+d.n);});
-    b.addEventListener('keydown',e=>{const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]; if(!delta)return;const next=buttons.get(d.n+delta);if(next){e.preventDefault();next.focus();next.click();}});
+    b.addEventListener('keydown',e=>{const stride=matchMedia('(max-width: 700px)').matches?2:7;const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-stride,ArrowDown:stride}[e.key]; if(!delta)return;const next=buttons.get(d.n+delta);if(next){e.preventDefault();next.focus();next.click();}});
     grid.append(b);buttons.set(d.n,b);
   }
   calendar.replaceChildren(grid);
