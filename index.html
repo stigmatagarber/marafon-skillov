@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Марафон скиллов iiuniversitet, 1–10 января 2027. Календарь вебинаров и практических заданий."><meta name="theme-color" content="#f8f6ef"><title>Марафон скиллов · iiuniversitet</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=program-20261218"><script defer src="program.js?v=program-20261218"></script><script defer src="app.js?v=agenda-controls-20261218"></script><style>#title,#title span{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}</style><style>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Марафон скиллов iiuniversitet, 1–10 января 2027. Календарь вебинаров и практических заданий."><meta name="theme-color" content="#f8f6ef"><title>Марафон скиллов · iiuniversitet</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=program-20261218"><script defer src="program.js?v=program-20261218"></script><script defer src="app.js?v=agenda-time-20261218"></script><style>#title,#title span{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}</style><style>
 .agenda-summary{padding:.52rem .55rem;border-radius:8px;transition:background .16s ease;gap:.35rem .65rem}
 .agenda-summary::before{display:none}
 .agenda-summary:hover,.agenda-talk[open] .agenda-summary{background:#f6edce}
@@ -7,7 +7,13 @@
 .agenda-affordance{margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;border:1px solid #caaf68;border-radius:6px;padding:.29rem .52rem;background:#fff3be;color:#4f3b12;font:750 .79rem/1.35 var(--sans);white-space:nowrap}
 .agenda-affordance::after{content:"";width:.44rem;height:.44rem;border-inline-end:1.6px solid currentColor;border-block-end:1.6px solid currentColor;transform:rotate(45deg);margin-top:-.15rem;margin-right:.08rem}
 .agenda-talk[open] .agenda-affordance::after{transform:rotate(225deg);margin-top:.15rem}
-.agenda-summary .agenda-time{margin-left:0}
+.agenda-summary{display:grid;grid-template-columns:minmax(0,1fr) 8rem 11rem;grid-template-areas:"name time action";align-items:center}
+.agenda-summary .agenda-name{grid-area:name;display:flex;align-items:center;gap:.3rem .55rem;flex-wrap:wrap;min-width:0}
+.agenda-summary .agenda-name strong{overflow-wrap:anywhere}
+.agenda-summary .agenda-time{grid-area:time;margin:0;font-variant-numeric:tabular-nums;line-height:1.35}
+.agenda-summary .agenda-affordance{grid-area:action;justify-self:end;margin:0}
+@media(max-width:720px){.agenda-summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "time action"}.agenda-summary .agenda-name strong{flex-basis:auto}}
+@media(max-width:500px){.agenda-summary .agenda-name strong{flex-basis:auto}}
 @media(max-width:500px){.agenda-summary strong{flex-basis:100%}.agenda-affordance{margin-left:0}.agenda-talk .webinar-detail{margin-left:.55rem}}
 @media(prefers-reduced-motion:reduce){.agenda-summary{transition:none}}
 </style></head>

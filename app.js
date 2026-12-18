@@ -54,8 +54,10 @@
         const li=create('li','agenda-event');
         const details=create('details','agenda-talk');
         const header=create('summary','agenda-summary');
-        header.append(create('strong',null,event.name));
-        if(event.bonuses?.length)header.append(create('span','agenda-gift-tag',event.bonuses.length+' бонуса'));
+        const name=create('span','agenda-name');
+        name.append(create('strong',null,event.name));
+        if(event.bonuses?.length)name.append(create('span','agenda-gift-tag',event.bonuses.length+' бонуса'));
+        header.append(name);
         if(event.slots?.length)header.append(create('span','agenda-time',event.slots.join(' и ')+' МСК'));
         const affordance=create('span','agenda-affordance','Смотреть программу');
         header.append(affordance);
