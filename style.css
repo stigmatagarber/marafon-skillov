@@ -147,3 +147,30 @@
 @media(min-width:700px) and (max-width:950px){.intro h1{font-size:clamp(4rem,9vw,6.6rem)}}
 @media(max-width:700px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:1.1rem;padding-bottom:1rem}.intro h1{font-size:clamp(3.05rem,10vw,5.25rem)}.hero-checklist{width:min(84%,19rem);justify-self:center;margin-right:0}.crisp-garland{width:100%}.cal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-grid .dow,.cal-grid .empty{display:none}.date{min-height:73px;place-content:center start;text-align:left;padding:.6rem .7rem}.date strong{font-size:1.55rem}.date-title{font-size:.84rem}}
 @media(max-width:500px){.agenda-time{margin-left:1.7rem}.agenda-day{gap:.32rem}}
+
+/* New masthead: a real input/output example rather than holiday ornament. */
+.studio-hero{background:#f8f6ef;border-bottom:1px solid #dcd7ca}
+.studio-grid{max-width:1480px;padding:clamp(2rem,4.7vw,4.7rem) clamp(18px,4.2vw,72px);display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(1.65rem,5vw,5.25rem);align-items:center}
+.studio-date{display:inline-flex;align-items:center;min-height:32px;margin:0 0 1.15rem;padding:.24rem .77rem;background:#efead9;border:1px solid #ded5b9;border-radius:999px;color:#625129;font-size:.81rem;font-weight:750;letter-spacing:.02em}
+.studio-copy h1{margin:0;color:#24241e;font:800 clamp(3.5rem,7.15vw,7.6rem)/.95 var(--sans);letter-spacing:-.088em}
+.studio-copy h1 span{display:inline-block;color:#62512c}
+.studio-promise{margin:1.55rem 0 .45rem;font-weight:750;line-height:1.18;font-size:clamp(1.32rem,2.1vw,2rem);letter-spacing:-.05em}
+.studio-description{max-width:43ch;margin:0 0 1.35rem;font-size:clamp(1rem,1.4vw,1.13rem);color:#4d4c42;line-height:1.53}
+.studio-copy .cta{box-shadow:none;background:#f8e394;border-color:#c3a95f;border-radius:10px;padding-inline:1.1rem}
+.studio-copy .cta:hover{background:#ffe9a8}
+.studio-reassurance{font-size:.84rem;margin:.75rem 0 0;color:#5a574a}
+.skill-studio{min-width:0;margin:0;padding:clamp(.65rem,1.2vw,1.02rem);color:#f6f1db;background:radial-gradient(ellipse at 59% 43%,#3b3e28,#1c2119 70%);border:1px solid #4d503d;border-radius:20px;box-shadow:0 15px 40px -23px #26301588;isolation:isolate}
+.studio-top{display:flex;justify-content:space-between;align-items:center;gap:.55rem;padding:.15rem .34rem .55rem;border-bottom:1px solid #aeb39142;font-size:.83rem;font-weight:650}
+.studio-top span,.studio-flow span{font-size:.71rem;font-weight:700;color:#e0d19a;letter-spacing:.086em}
+.studio-art{display:block;width:100%;height:auto;max-height:430px;overflow:visible}
+.studio-chip{animation:studio-hover 7s ease-in-out infinite;transform-origin:center}
+.studio-signal{stroke-dasharray:22 160;animation:studio-run 4.8s linear infinite}
+@keyframes studio-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes studio-run{to{stroke-dashoffset:-182}}
+.studio-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.55rem}
+.studio-flow>div{align-self:stretch;border:1px solid #b6b29046;border-radius:9px;padding:.55rem .65rem;background:#c1bd7c10;display:flex;flex-direction:column;justify-content:center;line-height:1.33}
+.studio-flow strong{font-size:clamp(.78rem,1.2vw,1rem);margin-top:.18rem}
+.studio-flow i{font-style:normal;color:#e0d19a}
+@media(max-width:850px){.studio-copy h1{font-size:clamp(3.35rem,8vw,5.1rem)}}
+@media(max-width:700px){.studio-grid{grid-template-columns:1fr;gap:1.65rem;padding-block:1.7rem}.studio-copy{text-align:center}.studio-copy h1{font-size:clamp(3rem,11vw,5.25rem);letter-spacing:-.075em}.studio-description{margin-inline:auto}.studio-promise{margin-top:1rem}.skill-studio{width:min(100%,32rem);margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.studio-chip,.studio-signal{animation:none}}

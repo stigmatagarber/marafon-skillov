@@ -5,9 +5,7 @@
   const panel = document.getElementById('day');
   const enroll = document.getElementById('enroll');
   const dialog = document.getElementById('registration');
-  const garland = document.getElementById('day-garland');
   const glowCaption = document.getElementById('glow-caption');
-  const bulbs = [...garland.querySelectorAll('.garland-bulb')];
   const create = (tag,className,value) => {
     const node = document.createElement(tag);
     if(className) node.className = className;
@@ -49,16 +47,10 @@
     skill.append(create('span',null,d.final?'Финальное задание: ':'Скилл дня: '),document.createTextNode(d.skill));
     content.append(skill);row.append(heading,content);agenda.append(row);
   }
-  let introTimer;
   function show(n){
     const d=data.days.find(x=>x.n===n);
     if(!d)return;
-    if(introTimer){clearTimeout(introTimer);introTimer=null;garland.classList.remove('opening');}
-    bulbs.forEach((lamp,index)=>{
-      lamp.style.setProperty('--ignite', (index*130)+'ms');
-      lamp.classList.toggle('is-lit',index<n);
-    });
-    glowCaption.textContent='Горит '+n+' из 10';
+    glowCaption.textContent = 'День '+String(n).padStart(2,'0')+' / 10';
     for(const [number,button] of buttons)button.setAttribute('aria-pressed',String(number===n));
     const head=create('div','day-head');
     head.append(create('h3',null,d.n+' января'),create('span','day-count','День '+d.n+' из 10'));
@@ -98,8 +90,4 @@
   const fromHash=/^#day-(10|[1-9])$/.exec(location.hash);
   const today=now.startsWith('2027-01-') ? Number(now.slice(-2)) : 0;
   show(fromHash?Number(fromHash[1]):buttons.has(today)?today:1);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    garland.classList.add('opening');
-    introTimer=setTimeout(()=>{garland.classList.remove('opening');introTimer=null;},2650);
-  }
 })();
