@@ -1,5 +1,12 @@
 (() => {
   'use strict';
+  const plan=document.querySelector('.plan-studio');
+  if(plan && 'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries)plan.classList.toggle('is-playing',entry.isIntersecting && entry.intersectionRatio>=.38);
+    },{threshold:.38});
+    observer.observe(plan);
+  }
   const data = globalThis.MARATHON;
   const calendar = document.getElementById('calendar');
   const panel = document.getElementById('day');
